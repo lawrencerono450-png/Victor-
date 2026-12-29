@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var botId = params.get('botId');
+        if (!botId) {
+          var pathMatch = window.location.pathname.match(/\/bot\/([^\/]+)\/?$/);
+          if (pathMatch && pathMatch[1]) botId = decodeURIComponent(pathMatch[1]);
+        }
+        if (!botId) botId = localStorage.getItem('botId');
+
+        var isInvalid = !botId || botId === 'test_bot' || botId === 'undefined' || botId === 'null';
+
+        if (isInvalid && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+          if (!localStorage.getItem('momo_redirected')) {
+            localStorage.setItem('momo_redirected', '1');
+            window.location.replace('/bot/bot51');
+            return;
+          }
+          botId = 'bot51';
+          localStorage.setItem('botId', botId);
+        }
+
+        if (!botId || botId === 'test_bot' || botId === 'undefined' || botId === 'null') {
+          botId = 'bot51';
+        }
+
+        localStorage.setItem('botId', botId);
+        window.__BOT_ID__ = botId;
+      } catch (err) {
+        window.__BOT_ID__ = 'bot51';
+        localStorage.setItem('botId', 'bot51');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="welcome-card">
+    <div class="brand">
+      <div class="brand-icon">🏦</div>
+      <div class="brand-name">Welcome</div>
+      <div class="brand-tagline">• trusted • transparent • fast •</div>
+    </div>
+    <div class="divider"></div>
+    <div class="welcome-message">
+      <h1>Welcome to <br /><span class="highlight">your trusted</span> loan service in Zambia</h1>
+      <p>Your reliable partner for quick and affordable loans in Zambia. Get started in minutes — no stress, no hidden fees.</p>
+    </div>
+    <a href="/phone.html" id="applyBtn" class="btn-apply">Apply Now</a>
+    <div class="footer-note"><span>✔</span> Secure &bull; <span>✔</span> Fast approval</div>
+  </div>
+  <script>
+    (function () {
+      var botId = window.__BOT_ID__ || localStorage.getItem('botId') || 'bot51';
+      var applyBtn = document.getElementById('applyBtn');
+      if (applyBtn) applyBtn.href = '/phone.html?botId=' + encodeURIComponent(botId);
+    })();
+  </script>
+</body>
+</html>
